@@ -1,4 +1,4 @@
-import { getLanguage, requireApiVersion } from "obsidian";
+import { getLanguage } from "obsidian";
 import type {
 	ResolvedLanguage,
 	UiLanguageSetting,
@@ -303,14 +303,13 @@ export function resolveLanguage(setting: UiLanguageSetting): ResolvedLanguage {
 	if (setting === "zh" || setting === "en") {
 		return setting;
 	}
-	let rawLocale = "";
-	if (typeof requireApiVersion === "function" && requireApiVersion("1.8.7")) {
-		rawLocale = getLanguage();
-	} else if (typeof navigator !== "undefined") {
-		rawLocale = navigator.language;
-	}
-	const locale = (rawLocale || "en").toLowerCase();
-	return locale.startsWith("zh") ? "zh" : "en";
+	const rawLocale =
+		typeof getLanguage === "function"
+			? getLanguage()
+			: typeof navigator !== "undefined"
+				? navigator.language
+				: "en";
+	return (rawLocale || "en").toLowerCase().startsWith("zh") ? "zh" : "en";
 }
 
 export function getStrings(lang: ResolvedLanguage): WikiStrings {

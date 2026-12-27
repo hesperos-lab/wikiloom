@@ -4,7 +4,7 @@ import obsidianmd from "eslint-plugin-obsidianmd";
 
 export default defineConfig([
 	{
-		ignores: ["node_modules/**", "main.js"],
+		ignores: ["node_modules/**", "dist/**", "main.js"],
 	},
 	...obsidianmd.configs.recommended,
 	{

@@ -1,6 +1,6 @@
 {
 	"name": "wikiloom",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"description": "Scaffold three-layer compiled AI wikis, audit uncompiled sources and broken links, rebuild MOC indexes, and copy compiler prompts for coding agents.",
 	"main": "main.js",
 	"type": "module",

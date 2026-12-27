@@ -1,9 +1,7 @@
 import {
 	App,
 	PluginSettingTab,
-	Setting,
 	SettingDefinitionItem,
-	requireApiVersion,
 } from "obsidian";
 import { sanitizeFolderRoot } from "../blueprint/generator";
 import { getStrings, resolveLanguage } from "../shared/i18n";
@@ -133,106 +131,8 @@ export class WikiLoomSettingTab extends PluginSettingTab {
 			this.wikiPlugin.settings.language = value as UiLanguageSetting;
 		}
 		await this.wikiPlugin.saveSettings();
-		if (key === "language" && requireApiVersion("1.13.0")) {
+		if (key === "language") {
 			this.update();
 		}
-	}
-
-	override display(): void {
-		const { containerEl } = this;
-		containerEl.empty();
-
-		const lang = resolveLanguage(this.wikiPlugin.settings.language);
-		const t = getStrings(lang);
-
-		new Setting(containerEl).setName(t.settingsHeadingCore).setHeading();
-
-		new Setting(containerEl)
-			.setName(t.settingsWikiRootName)
-			.setDesc(t.settingsWikiRootDesc)
-			.addText((text) =>
-				text
-					.setPlaceholder("ai-wiki")
-					.setValue(this.wikiPlugin.settings.wikiRoot)
-					.onChange(async (value) => {
-						this.wikiPlugin.settings.wikiRoot = sanitizeFolderRoot(value);
-						await this.wikiPlugin.saveSettings();
-					})
-			);
-
-		new Setting(containerEl)
-			.setName(t.settingsTopicName)
-			.setDesc(t.settingsTopicDesc)
-			.addText((text) =>
-				text
-					.setPlaceholder("AI Applied Knowledge Base")
-					.setValue(this.wikiPlugin.settings.wikiTopic)
-					.onChange(async (value) => {
-						this.wikiPlugin.settings.wikiTopic =
-							value.trim() || "AI Applied Knowledge Base";
-						await this.wikiPlugin.saveSettings();
-					})
-			);
-
-		new Setting(containerEl)
-			.setName(t.settingsPresetName)
-			.setDesc(t.settingsPresetDesc)
-			.addDropdown((drop) =>
-				drop
-					.addOption("course", t.presets.course.name)
-					.addOption("academic", t.presets.academic.name)
-					.addOption("ai-eng", t.presets["ai-eng"].name)
-					.addOption("industry", t.presets.industry.name)
-					.setValue(this.wikiPlugin.settings.defaultPreset)
-					.onChange(async (value) => {
-						this.wikiPlugin.settings.defaultPreset = value as WikiPresetId;
-						await this.wikiPlugin.saveSettings();
-					})
-			);
-
-		new Setting(containerEl)
-			.setName(t.settingsAgentName)
-			.setDesc(t.settingsAgentDesc)
-			.addDropdown((drop) =>
-				drop
-					.addOption("WorkBuddy", "WorkBuddy")
-					.addOption("Doubao", "Doubao")
-					.addOption("Claude Code", "Claude Code")
-					.addOption("Codex", "Codex")
-					.addOption("Cursor", "Cursor")
-					.setValue(this.wikiPlugin.settings.agentTarget)
-					.onChange(async (value) => {
-						this.wikiPlugin.settings.agentTarget = value as AgentTargetId;
-						await this.wikiPlugin.saveSettings();
-					})
-			);
-
-		new Setting(containerEl)
-			.setName(t.settingsDualRulesName)
-			.setDesc(t.settingsDualRulesDesc)
-			.addToggle((toggle) =>
-				toggle
-					.setValue(this.wikiPlugin.settings.generateDualAgentRules)
-					.onChange(async (value) => {
-						this.wikiPlugin.settings.generateDualAgentRules = value;
-						await this.wikiPlugin.saveSettings();
-					})
-			);
-
-		new Setting(containerEl)
-			.setName(t.settingsLangName)
-			.setDesc(t.settingsLangDesc)
-			.addDropdown((drop) =>
-				drop
-					.addOption("auto", "Auto")
-					.addOption("zh", "简体中文")
-					.addOption("en", "English")
-					.setValue(this.wikiPlugin.settings.language)
-					.onChange(async (value) => {
-						this.wikiPlugin.settings.language = value as UiLanguageSetting;
-						await this.wikiPlugin.saveSettings();
-						this.display();
-					})
-			);
 	}
 }

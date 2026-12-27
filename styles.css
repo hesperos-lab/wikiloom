@@ -17,8 +17,6 @@
 	overscroll-behavior: contain;
 	color: var(--text-normal);
 	font-size: var(--font-ui-small);
-	scrollbar-width: thin;
-	scrollbar-color: var(--background-modifier-border-hover) transparent;
 }
 
 .wl-scope::-webkit-scrollbar,
@@ -41,8 +39,9 @@
 	border-radius: 9999px;
 }
 
+.wl-scope .wl-search-clear.wl-hidden,
 .wl-hidden {
-	display: none !important;
+	display: none;
 }
 
 /* Header card */

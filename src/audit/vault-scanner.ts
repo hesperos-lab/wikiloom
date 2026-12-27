@@ -9,15 +9,24 @@ import type {
 	WikiVaultSnapshot,
 } from "../shared/types";
 
+function collectMarkdownFilesInFolder(folder: TFolder, out: TFile[]): void {
+	for (const child of folder.children) {
+		if (child instanceof TFile && child.extension === "md") {
+			out.push(child);
+		} else if (child instanceof TFolder) {
+			collectMarkdownFilesInFolder(child, out);
+		}
+	}
+}
+
 export async function scanVaultWikiSnapshot(
 	app: App,
 	wikiRoot: string
 ): Promise<WikiVaultSnapshot> {
 	const root = sanitizeFolderRoot(wikiRoot);
 	const rootNode = app.vault.getAbstractFileByPath(normalizePath(root));
-	const exists = rootNode instanceof TFolder;
 
-	if (!exists) {
+	if (!(rootNode instanceof TFolder)) {
 		return {
 			wikiRoot: root,
 			exists: false,
@@ -25,13 +34,11 @@ export async function scanVaultWikiSnapshot(
 		};
 	}
 
-	const prefix = `${normalizePath(root)}/`;
 	const resolvedGraph = app.metadataCache.resolvedLinks ?? {};
 	const unresolvedGraph = app.metadataCache.unresolvedLinks ?? {};
 
-	const mdFiles = app.vault
-		.getMarkdownFiles()
-		.filter((file) => file.path.startsWith(prefix));
+	const mdFiles: TFile[] = [];
+	collectMarkdownFilesInFolder(rootNode, mdFiles);
 
 	const entries: WikiFileEntry[] = [];
 

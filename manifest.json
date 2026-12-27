@@ -1,8 +1,8 @@
 {
 	"id": "wikiloom",
 	"name": "WikiLoom",
-	"version": "1.0.0",
-	"minAppVersion": "1.6.0",
+	"version": "1.0.1",
+	"minAppVersion": "1.13.0",
 	"description": "Scaffold three-layer compiled AI wikis, capture raw sources, audit uncompiled files and broken links, rebuild MOC indexes, and copy compiler prompts for coding agents.",
 	"author": "Hesperos Lab",
 	"authorUrl": "https://hesperosai.com",

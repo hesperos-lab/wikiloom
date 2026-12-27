@@ -1,0 +1,34 @@
+{
+	"name": "wikiloom",
+	"version": "1.0.0",
+	"description": "Scaffold three-layer compiled AI wikis, audit uncompiled sources and broken links, rebuild MOC indexes, and copy compiler prompts for coding agents.",
+	"main": "main.js",
+	"type": "module",
+	"scripts": {
+		"dev": "node esbuild.config.mjs",
+		"build": "tsc -noEmit -skipLibCheck && node esbuild.config.mjs production",
+		"lint": "eslint .",
+		"test": "vitest run"
+	},
+	"keywords": [
+		"obsidian-plugin",
+		"llm-wiki",
+		"knowledge-base",
+		"teaching",
+		"moc"
+	],
+	"author": "Hesperos Lab",
+	"license": "MIT",
+	"devDependencies": {
+		"@eslint/js": "^9.22.0",
+		"@types/node": "^22.10.1",
+		"esbuild": "^0.25.0",
+		"eslint": "^9.22.0",
+		"eslint-plugin-obsidianmd": "^0.6.0",
+		"globals": "^16.0.0",
+		"obsidian": "^1.8.7",
+		"typescript": "^5.7.3",
+		"typescript-eslint": "^8.35.1",
+		"vitest": "^3.0.8"
+	}
+}

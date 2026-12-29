@@ -64,8 +64,11 @@ npm run build
 ## Related Hesperos Tools & Guides
 
 - **Full Karpathy 3-Layer AI Wiki Guide (中文实战教程)**: [hesperosai.com/docs/guides/karpathy-llm-wiki-obsidian](https://hesperosai.com/docs/guides/karpathy-llm-wiki-obsidian)
-- **Zotero Assistant** (Local AI paper reading & lossless Obsidian/WikiLoom sync): [za.hesperosai.com](https://za.hesperosai.com/)
-- **MindLoom** (Turn compiled Markdown wikis into 20-layout Mind Maps, Flowcharts & Smart Tables): [mindloom.hesperosai.com](https://mindloom.hesperosai.com/)
+- **Zotero Assistant** (Local AI paper reading & lossless Obsidian/WikiLoom sync): [za.hesperosai.com](https://za.hesperosai.com/) · [GitHub](https://github.com/hesperos-lab/zotero-assistant)
+- **MindLoom** (Turn compiled Markdown wikis into 20-layout Mind Maps, Flowcharts & Smart Tables): [mindloom.hesperosai.com](https://mindloom.hesperosai.com/) · [GitHub](https://github.com/hesperos-lab/mindloom)
+- **WePress** (Publish Obsidian Markdown wikis to WeChat Official Accounts, Zhihu & X): [wepress.sukli.top](https://wepress.sukli.top/) · [GitHub](https://github.com/hesperos-lab/wepress)
+- **Lumno Ultra** (Local-first browser Spotlight command bar & New Tab workbench, GPL-3.0): [github.com/hesperos-lab/lumno-ultra](https://github.com/hesperos-lab/lumno-ultra)
+- **Hesperos Remote Streamable-HTTP MCP Suite**: `https://mcp.hesperosai.com/mcp` (Global) · `https://mcp.sukli.top/mcp` (Mainland China)
 - **Hesperos Ecosystem**: [hesperosai.com](https://hesperosai.com/)
 
 ## License

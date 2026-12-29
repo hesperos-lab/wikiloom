@@ -44,6 +44,16 @@ npm run lint
 npm run build
 ```
 
+## Hesperos 配套工具与实战指南
+
+- **卡帕西三层 AI 知识库与课程讲义实战指南**：[hesperosai.com/docs/guides/karpathy-llm-wiki-obsidian](https://hesperosai.com/docs/guides/karpathy-llm-wiki-obsidian)
+- **Zotero Assistant**（本地 AI 论文精读、假文献核查与 Obsidian / WikiLoom 无损同步）：[za.hesperosai.com](https://za.hesperosai.com/) · [GitHub](https://github.com/hesperos-lab/zotero-assistant)
+- **MindLoom**（将 Markdown 知识库一键展开为 20 种思维导图、流程图与多维表格）：[mindloom.hesperosai.com/zh/](https://mindloom.hesperosai.com/zh/) · [国内站](https://mindloom.sukli.top/) · [GitHub](https://github.com/hesperos-lab/mindloom)
+- **WePress**（将 Obsidian Markdown 一键排版并直推微信公众号、知乎与 X）：[wepress.sukli.top](https://wepress.sukli.top/) · [GitHub](https://github.com/hesperos-lab/wepress)
+- **Lumno Ultra**（本地优先浏览器命令栏与新标签页工作台扩展，GPL-3.0）：[github.com/hesperos-lab/lumno-ultra](https://github.com/hesperos-lab/lumno-ultra)
+- **Hesperos 远程 Streamable-HTTP MCP 套件**：`https://mcp.sukli.top/mcp`（国内直连）· `https://mcp.hesperosai.com/mcp`（全球端点）
+- **Hesperos 官网矩阵**：[hesperosai.com](https://hesperosai.com/)
+
 ## 开源协议
 
 [MIT](./LICENSE) © Hesperos Lab
